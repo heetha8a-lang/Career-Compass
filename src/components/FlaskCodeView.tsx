@@ -56,7 +56,7 @@ export function FlaskCodeView() {
           Python Flask + Bootstrap 5 + Scikit-learn Codebase
         </h1>
         <p className="text-sm text-slate-600 max-w-[72ch] leading-relaxed">
-          AI Studio previews run on Vite/Node.js, so this interactive web portal runs a mathematically matching TF-IDF &amp; Cosine Similarity backend live. Below is your exact, modular <strong>Python + Flask + Aiven PostgreSQL + Scikit-learn</strong> project saved under <span className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">career_guidance_portal/</span> — ready to run locally with zero hardcoded credentials.
+          This interactive web portal now runs on <strong>Next.js (App Router)</strong> with a mathematically matching TF-IDF &amp; Cosine Similarity backend. Below is your exact, modular <strong>Python + Flask + Aiven PostgreSQL + Scikit-learn</strong> project saved under <span className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">career_guidance_portal/</span> — ready to run locally with zero hardcoded credentials.
         </p>
       </div>
 
@@ -105,7 +105,7 @@ export function FlaskCodeView() {
 
       {/* Code Browser */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <aside className="lg:col-span-4 min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 text-xs font-semibold text-[#0F1F4B]">
             Project Files ({files.length})
           </div>
@@ -136,7 +136,7 @@ export function FlaskCodeView() {
           </div>
         </aside>
 
-        <div className="lg:col-span-8 bg-[#091330] text-slate-100 rounded-xl overflow-hidden border border-[#172B66]">
+        <div className="lg:col-span-8 min-w-0 bg-[#091330] text-slate-100 rounded-xl overflow-hidden border border-[#172B66]">
           {activeFile ? (
             <>
               <div className="px-4 py-3 bg-[#0F1F4B] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">

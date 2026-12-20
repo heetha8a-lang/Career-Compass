@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useCallback } from 'react';
 import { Navbar, type AppRoute } from './components/Navbar.tsx';
 import { HomeView } from './components/HomeView.tsx';

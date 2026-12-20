@@ -98,7 +98,7 @@ export function HomeView({
 
             <div className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#0F1F4B] min-h-[300px] lg:min-h-[420px]">
               <SafeImage
-                src="/src/assets/images/hero_campus_career_1797681466300.jpg"
+                src="/assets/images/hero_campus_career_1797681466300.jpg"
                 alt="University engineering students collaborating on career planning laptops"
                 fallbackLabel="CareerPath Engineering Commons"
                 className="w-full h-full object-cover"
@@ -182,7 +182,7 @@ export function HomeView({
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
               <SafeImage
-                src="/src/assets/images/career_engineering_lab_1797681465716.jpg"
+                src="/assets/images/career_engineering_lab_1797681465716.jpg"
                 alt="Data science and software engineering desk setup"
                 fallbackLabel="Software & Data Engineering"
                 className="w-full h-full object-cover"
@@ -220,7 +220,7 @@ export function HomeView({
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
               <SafeImage
-                src="/src/assets/images/career_design_studio_1797681466820.jpg"
+                src="/assets/images/career_design_studio_1797681466820.jpg"
                 alt="Product design and research workspace with grid sketches"
                 fallbackLabel="Product Design & Research"
                 className="w-full h-full object-cover"
@@ -355,7 +355,7 @@ export function HomeView({
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
             <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
               <SafeImage
-                src="/src/assets/images/campus_colleges_aerial_1797681466456.jpg"
+                src="/assets/images/campus_colleges_aerial_1797681466456.jpg"
                 alt="Modern university engineering campus courtyard at twilight"
                 fallbackLabel="Engineering Colleges Directory"
                 className="w-full h-full object-cover"
