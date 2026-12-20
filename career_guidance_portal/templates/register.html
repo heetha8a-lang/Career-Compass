@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Student Registration — CareerPath Portal{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h1 class="h4 fw-bold mb-1">Create Student Account</h1>
+        <p class="small text-secondary mb-4">Register to save your academic profile and receive TF-IDF recommendations.</p>
+        <form method="POST" action="{{ url_for('register') }}" novalidate>
+          <div class="mb-3">
+            <label for="full_name" class="form-label">Full name</label>
+            <input type="text" class="form-control" id="full_name" name="full_name" minlength="2" required />
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" name="email" required />
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (min 8 characters)</label>
+            <input type="password" class="form-control" id="password" name="password" minlength="8" required />
+          </div>
+          <button type="submit" class="btn btn-indigo w-100">Register</button>
+        </form>
+        <p class="small text-center text-secondary mt-3 mb-0">
+          Already registered? <a href="{{ url_for('login') }}">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

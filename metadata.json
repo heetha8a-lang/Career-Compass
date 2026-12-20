@@ -1,0 +1,6 @@
+{
+  "name": "CareerPath Portal",
+  "description": "Career Guidance and Information Portal with TF-IDF and Cosine Similarity recommendations, course and college exploration, scholarships, opportunities, student and admin dashboards, and a companion Python Flask project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

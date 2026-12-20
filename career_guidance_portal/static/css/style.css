@@ -1,0 +1,40 @@
+:root {
+  --cp-navy: #0f1f4b;
+  --cp-navy-deep: #091330;
+  --cp-indigo: #4f46e5;
+  --cp-indigo-hover: #4338ca;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f6f8fc;
+}
+
+.bg-navy {
+  background-color: var(--cp-navy) !important;
+}
+
+.hero-navy {
+  background: linear-gradient(135deg, var(--cp-navy-deep) 0%, var(--cp-navy) 55%, #312e81 100%);
+}
+
+.btn-indigo {
+  background-color: var(--cp-indigo);
+  border-color: var(--cp-indigo);
+  color: #ffffff;
+}
+
+.btn-indigo:hover,
+.btn-indigo:focus {
+  background-color: var(--cp-indigo-hover);
+  border-color: var(--cp-indigo-hover);
+  color: #ffffff;
+}
+
+.card {
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}

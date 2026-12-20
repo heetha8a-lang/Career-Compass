@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-navy text-white py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="small text-white-50 mb-2">Career Guidance &amp; Information Portal</p>
+        <h1 class="display-5 fw-bold mb-3">Discover career paths matched to your skills and interests.</h1>
+        <p class="lead text-white-50 mb-4">
+          Compare your academic background, technical strengths, and goals against structured career profiles using TF-IDF vectorization and Cosine Similarity.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('register') }}" class="btn btn-indigo btn-lg px-4">Create Student Account</a>
+          <a href="#careers" class="btn btn-outline-light btn-lg px-4">Explore Careers</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="bg-white bg-opacity-10 rounded-4 p-4 border border-white border-opacity-10">
+          <h2 class="h5 fw-semibold mb-3">How Recommendations Work</h2>
+          <p class="small text-white-50 mb-2">1. Combine your skills, interests, and qualification text.</p>
+          <p class="small text-white-50 mb-2">2. Represent career profiles with <strong>TF-IDF</strong> numeric vectors.</p>
+          <p class="small text-white-50 mb-0">3. Rank paths by <strong>Cosine Similarity</strong> (content-based vector similarity, not classification).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="careers" class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Career Exploration</h2>
+      <p class="text-secondary mb-0">
+        {% if db_connected %}Loaded from Aiven PostgreSQL.{% else %}Connect .env DATABASE_URL to display live PostgreSQL rows.{% endif %}
+      </p>
+    </div>
+  </div>
+  <div class="row g-4">
+    {% for career in careers %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
+        <div class="card-body">
+          <p class="small text-muted mb-1">{{ career.get('category', 'Technology') }}</p>
+          <h3 class="h5 fw-semibold">{{ career.get('title') or career.get('career_name') }}</h3>
+          <p class="small text-secondary mb-0">{{ (career.get('description') or career.get('overview') or '')[:140] }}</p>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <p class="mb-0 text-secondary">Configure <code>DATABASE_URL</code> in <code>.env</code> to display records from your existing <code>careers</code> table.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="courses" class="bg-white py-5 border-top border-bottom">
+  <div class="container">
+    <h2 class="fw-bold mb-4">Featured Courses</h2>
+    <div class="row g-4">
+      {% for course in courses %}
+      <div class="col-md-6">
+        <div class="border rounded-4 p-4 h-100">
+          <p class="small text-muted mb-1">{{ course.get('duration', 'Self-paced') }}</p>
+          <h3 class="h5 fw-semibold">{{ course.get('title') or course.get('course_name') }}</h3>
+          <p class="small text-secondary mb-0">{{ course.get('description', '') }}</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-secondary small">Courses from your PostgreSQL <code>courses</code> table will appear here automatically.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="scholarships" class="container py-5">
+  <h2 class="fw-bold mb-4">Scholarship Highlights</h2>
+  <div class="row g-4">
+    {% for s in scholarships %}
+    <div class="col-md-4">
+      <div class="border rounded-4 p-4 bg-white h-100">
+        <h3 class="h6 fw-semibold">{{ s.get('name') or s.get('scholarship_name') }}</h3>
+        <p class="small text-muted mb-2">{{ s.get('provider', '') }}</p>
+        <p class="small mb-0">Amount: {{ s.get('amount', 'Varies') }}</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-secondary small">Scholarships from your PostgreSQL <code>scholarships</code> table will appear here automatically.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="methodology" class="container pb-5">
+  <div class="rounded-4 border bg-white p-4">
+    <h2 class="h5 fw-bold mb-2">About the Recommendation Method</h2>
+    <p class="small text-secondary mb-0">
+      This portal uses <strong>TF-IDF Vectorization</strong> to represent text as numeric term weights and <strong>Cosine Similarity</strong> to rank career documents by vector angle similarity. These techniques are used for content-based similarity matching rather than classification.
+    </p>
+  </div>
+</section>
+{% endblock %}
